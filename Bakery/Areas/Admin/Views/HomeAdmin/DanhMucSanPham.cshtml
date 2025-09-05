@@ -1,0 +1,54 @@
+﻿@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<Bakery.Models.Sanpham>
+
+@{
+    ViewData["Title"] = "DanhMucSanPham";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h2>Danh sách các sản phẩm</h2>
+
+<p>
+    <a asp-action="ThemSanPhamMoi" asp-controller="HomeAdmin">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.MaSanPham)</th>
+            <th>@Html.DisplayNameFor(model => model.TenSanPham)</th>
+            <th>@Html.DisplayNameFor(model => model.TheLoai)</th>
+            <th>@Html.DisplayNameFor(model => model.GiaBan)</th>
+            <th>@Html.DisplayNameFor(model => model.KichThuoc)</th>
+            <th>@Html.DisplayNameFor(model => model.SLTonKho)</th>
+            <th>@Html.DisplayNameFor(model => model.NgaySanXuat)</th>
+            <th>@Html.DisplayNameFor(model => model.NgayHetHan)</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@Html.DisplayFor(modelItem => item.MaSanPham)</td>
+                <td>@Html.DisplayFor(modelItem => item.TenSanPham)</td>
+                <td>@Html.DisplayFor(modelItem => item.TheLoai)</td>
+                <td>@Html.DisplayFor(modelItem => item.GiaBan)</td>
+                <td>@Html.DisplayFor(modelItem => item.KichThuoc)</td>
+                <td>@Html.DisplayFor(modelItem => item.SLTonKho)</td>
+                <td>@item.NgaySanXuat?.ToString("dd/MM/yyyy")</td>
+                <td>
+                    @item.NgayHetHan?.ToString("dd/MM/yyyy")
+                    @if (item.SoNgayConLai.HasValue && item.SoNgayConLai.Value <= 3)
+                    {
+                        <span style="color:red; font-weight:bold;">(Sắp hết hạn!)</span>
+                    }
+                </td>
+
+                <td>
+                    <a asp-action="SuaSanPham" asp-route-maSanPham="@item.MaSanPham">Edit</a> |
+                    <a asp-action="XoaSanPham" asp-route-maSanPham="@item.MaSanPham">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

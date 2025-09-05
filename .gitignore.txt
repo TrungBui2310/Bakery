@@ -1,0 +1,21 @@
+# Visual Studio
+.vs/
+*.user
+*.rsuser
+*.suo
+
+# Build artifacts (mọi cấp thư mục)
+**/bin/
+**/obj/
+**/Debug/
+**/Release/
+**/PubTmp/
+**/publish/
+
+# Binaries
+*.exe
+*.dll
+*.pdb
+
+# Logs
+*.log

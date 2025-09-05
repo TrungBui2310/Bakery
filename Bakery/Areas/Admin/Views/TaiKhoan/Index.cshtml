@@ -1,0 +1,41 @@
+﻿@model IEnumerable<Bakery.Models.Taikhoan>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Mã tài khoản</th>
+            <th>Họ tên</th>
+            <th>Email</th>
+            <th>SĐT</th>
+            <th>Role</th>
+            <th>Hiệu lực</th>
+            <th>Thao tác</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.MaTaiKhoan</td>
+                <td>@item.HoTen</td>
+                <td>@item.Email</td>
+                <td>@item.SoDienThoai</td>
+                <td>@item.Role</td>
+                <td>
+                    @(item.HieuLuc ? "Hoạt động" : "Bị khóa")
+                </td>
+                <td>
+                    <a asp-action="DoiTrangThai" asp-route-id="@item.MaTaiKhoan" class="btn btn-sm @(item.HieuLuc ? "btn-danger" : "btn-success")">
+                        @(item.HieuLuc ? "Khóa" : "Kích hoạt")
+                    </a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+

@@ -1,0 +1,42 @@
+﻿@model IEnumerable<Bakery.Models.Theloai>
+@addTagHelper *, Microsoft.AspNetCore.Mvc.TagHelpers
+@{
+    ViewData["Title"] = "TheLoaiSP";
+    Layout = "~/Areas/Admin/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<h1>Thể loại sản phẩm</h1>
+
+<p>
+    <a asp-action="ThemTheLoaiMoi">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.MaTheLoai)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.TenTheLoai)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.MaTheLoai)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.TenTheLoai)
+            </td>
+            <td>
+                    <a asp-action="SuaTheLoai" asp-controller="HomeAdmin" asp-area="Admin" asp-route-maTheLoai="@item.MaTheLoai">Edit</a>
+                    <a asp-action="XoaTheLoai" asp-controller="HomeAdmin" asp-area="Admin" asp-route-maTheLoai="@item.MaTheLoai">Delete</a>
+
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
